@@ -16,7 +16,7 @@
 
 ## Сборка ролика — образец `src/rabies/`
 - `shots.json` — сценарий: `bpm, bars, dropBar, breakBars, secondDrop, shots[]`. Один элемент = один такт: `{bar, kind, cap, hud:[label, from, to], note:[text, "y"|"r"], ...параметры сцены}`.
-- `RabiesVideo.tsx` — диспетчер `kind → сцена`, HUD/титры/сноски поверх, тряска и красная пульсация на `[..]` и на `biteAt`, нырок (`hand.dive` → круг с микроскопом), вспышки на `dropBar`/`secondDrop`, один `<Audio>` с музыкой.
+- `RabiesVideo.tsx` — диспетчер `kind → сцена`, HUD/титры/сноски поверх, тряска и красная пульсация на `[..]` и на `biteAt`, нырок (`hand.dive` → круг с микроскопом), вспышки на `dropBar`/`secondDrop`. Аудио: `<Audio>` с музыкой (тише) + `<Audio>` с голосом пользователя `<slug>_voice.mp3`.
 - `music_plan.json` — план трека для `tools/music2.mjs`.
 - `previewEntry.tsx` — отдельный вход для быстрых стоп-кадров новых сцен.
 

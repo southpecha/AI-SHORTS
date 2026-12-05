@@ -43,7 +43,10 @@ res = {
   "audio": has_audio, "mean_volume_db": mean_db, "max_volume_db": max_db,
   "bars": bars, "cuts_total": len(cuts), "cuts_off_grid": off[:30],
   "ok_format": v["width"] == 1080 and v["height"] == 1920, "ok_peaks": max_db is not None and max_db <= -0.9,
+  "ok_duration_60s": abs(dur - 60.0) <= 0.1,
 }
 json.dump(res, open(os.path.join(a.out, "video_qa.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 print(json.dumps(res, ensure_ascii=False, indent=1))
+if not res["ok_duration_60s"]:
+    print(f"ПРОВАЛ: длительность {res['duration_s']} с — ролик должен быть ровно 60,00 с.")
 print("Лист кадров: checks/bars.jpg (кадр 50 каждого такта). Склейки вне сетки: проверь, задуманы ли они (нырок/вспышка).")

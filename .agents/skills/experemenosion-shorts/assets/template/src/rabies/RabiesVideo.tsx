@@ -20,7 +20,8 @@ import { OfferedGlass } from "../hands/OfferedGlass";
 import { XrayShot } from "../xray3d/XrayShot";
 import { FoxEnterShot, FoxAttackShot, FoxCloseUpShot, GardenDayShot } from "../fox3d/Shots";
 
-// Ролик 01 «Бешенство», версия 2: 36 тактов @96 BPM = 90 с, у каждого такта свой план.
+// Ролик 01 «Бешенство», версия 2: 36 тактов @96 BPM = 90 с — референс-образец (библиотека сцен).
+// Новый ролик делается ровно на 24 такта (60 с) и с голосом пользователя из <slug>_voice.mp3.
 const g = grid(DATA.bpm);
 const B = g.bar; // 75 кадров
 export const RABIES_FRAMES = DATA.bars * B;
@@ -218,6 +219,7 @@ export const RabiesVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("rabies_music.wav")} volume={0.9} />
+      {/* Голос пользователя: <Audio src={staticFile("<slug>_voice.mp3")} />; при наличии голоса музыку приглушить до volume≈0.2 */}
       <AbsoluteFill style={{ transform: shake(frame) }}>
         {SHOTS.map((s) => (
           <Sequence key={s.bar} from={s.bar * B} durationInFrames={B}>
